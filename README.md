@@ -21,3 +21,20 @@ Start using the `termos.sh` script to view in full resolution (running the execu
 `h`, `j`, `k`, `l`, to move the view, hold `Shift` to move slower, 
 
 experimental: `asdf` moves in _"parameter-space"_ (this is not perticularily useful when viewing the Mandelbrot set, but support for the Julia sets will be added shortly)
+
+## Celltrack relational view
+
+The fork also has a receipt-driven renderer for the cell-development cellular
+automaton. It does not simulate or rescore the data; it reads the same JSON used
+by the Desmos page and displays physical and representation-space motion side by
+side.
+
+```sh
+python celltrack_view.py /path/to/cellular_automaton_receipt.json --right complex
+python celltrack_view.py /path/to/cellular_automaton_receipt.json --right relative --animate
+```
+
+Available right panes are `complex`, `co-moving`, `relative`, and
+`conditioned`. The complex pane shows bounded local states, the one shared
+population variable, and true polynomial bifurcations. Winding, path length,
+signed level, and shed mass remain visible as the unbounded lift.

@@ -1,4 +1,6 @@
 # Termos gitignore file
 
 bin/*
+__pycache__/
+*.pyc
 
